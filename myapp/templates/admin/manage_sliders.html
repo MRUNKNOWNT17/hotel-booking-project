@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Manage Sliders</title>
+<style>
+body { 
+    font-family: Arial; 
+    background: #f4f6fb; 
+    padding: 20px;
+}
+
+.header {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    padding: 30px;
+    border-radius: 15px;
+    margin-bottom: 30px;
+    display: flex;
+    justify-content: space-between;
+}
+
+.header h1 {
+    margin: 0;
+}
+
+.add-btn {
+    background: white;
+    color: #667eea;
+    padding: 12px 25px;
+    border-radius: 10px;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.back-btn {
+    background: rgba(255,255,255,0.2);
+    color: white;
+    padding: 12px 25px;
+    border-radius: 10px;
+    text-decoration: none;
+    font-weight: bold;
+    margin-left: 15px;
+}
+
+.slider-grid { 
+    display: grid; 
+    gap: 20px;
+}
+
+.slider-card {
+    background: white;
+    padding: 25px;
+    border-radius: 15px;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+    display: grid;
+    grid-template-columns: 250px 1fr auto;
+    gap: 25px;
+    align-items: center;
+}
+
+.slider-card img {
+    width: 250px;
+    height: 150px;
+    object-fit: cover;
+    border-radius: 10px;
+}
+
+.slider-info h3 {
+    margin: 0 0 10px 0;
+    color: #333;
+}
+
+.slider-info p {
+    color: #666;
+    margin: 10px 0;
+}
+
+.status-badge {
+    padding: 5px 15px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+    display: inline-block;
+}
+
+.active { 
+    background: #d4edda; 
+    color: #155724;
+}
+
+.inactive { 
+    background: #f8d7da; 
+    color: #721c24;
+}
+
+.order-badge {
+    background: #e3f2fd;
+    color: #1976d2;
+    padding: 5px 15px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+    margin-left: 10px;
+}
+
+.actions {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.actions a {
+    padding: 10px 20px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: bold;
+    text-align: center;
+    transition: all 0.3s ease;
+}
+
+.edit-btn { 
+    background: #4caf50; 
+    color: white;
+}
+
+.edit-btn:hover {
+    background: #45a049;
+}
+
+.delete-btn { 
+    background: #f44336; 
+    color: white;
+}
+
+.delete-btn:hover {
+    background: #da190b;
+}
+</style>
+</head>
+<body>
+
+<div class="header">
+    <h1>🎞️ Manage Homepage Sliders</h1>
+    <div>
+        <a href="{% url 'add_slider' %}" class="add-btn">+ Add Slider</a>
+        <a href="{% url 'admin_dashboard' %}" class="back-btn">← Dashboard</a>
+    </div>
+</div>
+
+{% if sliders %}
+<div class="slider-grid">
+    {% for slider in sliders %}
+    <div class="slider-card">
+        <img src="{{ slider.image.url }}" alt="{{ slider.title }}">
+        <div class="slider-info">
+            <h3>{{ slider.title }}</h3>
+            <p>{{ slider.description|truncatewords:15 }}</p>
+            <div>
+                <span class="status-badge {% if slider.is_active %}active{% else %}inactive{% endif %}">
+                    {% if slider.is_active %}✓ Active{% else %}✗ Inactive{% endif %}
+                </span>
+                <span class="order-badge">Order: {{ slider.order }}</span>
+            </div>
+            <small style="color: #999;">Button: "{{ slider.button_text }}" → {{ slider.button_link }}</small>
+        </div>
+        <div class="actions">
+            <a href="{% url 'update_slider' slider.id %}" class="edit-btn">✏️ Edit</a>
+            <a href="{% url 'delete_slider' slider.id %}" 
+               class="delete-btn"
+               onclick="return confirm('Delete this slider?')">🗑️ Delete</a>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+{% else %}
+<div style="text-align: center; padding: 60px; background: white; border-radius: 20px;">
+    <h2>📭 No Sliders Yet</h2>
+    <p>Click "Add Slider" to create your first homepage banner!</p>
+</div>
+{% endif %}
+
+</body>
+</html>

@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Update Room</title>
+<style>
+body { 
+    font-family: Arial; 
+    background: #f4f6fb; 
+    padding: 20px;
+}
+
+.header {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    padding: 30px;
+    border-radius: 15px;
+    margin-bottom: 30px;
+    text-align: center;
+}
+
+.header h1 {
+    margin: 0;
+    font-size: 32px;
+}
+
+form {
+    background: white;
+    max-width: 700px;
+    margin: 0 auto;
+    padding: 40px;
+    border-radius: 15px;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+}
+
+.form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+    margin-bottom: 20px;
+}
+
+.form-group {
+    margin-bottom: 20px;
+}
+
+.form-group.full {
+    grid-column: 1 / -1;
+}
+
+label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: 600;
+    color: #333;
+}
+
+input, textarea, select {
+    width: 100%;
+    padding: 12px;
+    border: 2px solid #e0e0e0;
+    border-radius: 8px;
+    font-size: 15px;
+    transition: all 0.3s ease;
+}
+
+input:focus, textarea:focus, select:focus {
+    outline: none;
+    border-color: #667eea;
+    box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+}
+
+textarea {
+    min-height: 100px;
+    resize: vertical;
+}
+
+.checkbox-group {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.checkbox-group input {
+    width: auto;
+}
+
+.button-group {
+    display: flex;
+    gap: 15px;
+    margin-top: 30px;
+}
+
+button, .cancel-link {
+    flex: 1;
+    padding: 15px;
+    border-radius: 10px;
+    font-weight: bold;
+    font-size: 16px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-align: center;
+    text-decoration: none;
+    display: block;
+}
+
+button {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    border: none;
+}
+
+button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 25px rgba(102, 126, 234, 0.3);
+}
+
+.cancel-link {
+    background: #f44336;
+    color: white;
+}
+
+.cancel-link:hover {
+    background: #da190b;
+}
+
+.current-image {
+    max-width: 200px;
+    border-radius: 10px;
+    margin-top: 10px;
+}
+</style>
+</head>
+<body>
+
+<div class="header">
+    <h1>✏️ Update Room {{ room.room_number }}</h1>
+</div>
+
+<form method="post" enctype="multipart/form-data">
+    {% csrf_token %}
+    
+    <div class="form-row">
+        <div class="form-group">
+            <label>Room Number *</label>
+            <input type="text" name="room_number" value="{{ room.room_number }}" required>
+        </div>
+        
+        <div class="form-group">
+            <label>Room Type *</label>
+            <select name="room_type" required>
+                <option value="Single" {% if room.room_type == 'Single' %}selected{% endif %}>Single</option>
+                <option value="Double" {% if room.room_type == 'Double' %}selected{% endif %}>Double</option>
+                <option value="Deluxe" {% if room.room_type == 'Deluxe' %}selected{% endif %}>Deluxe</option>
+            </select>
+        </div>
+    </div>
+    
+    <div class="form-row">
+        <div class="form-group">
+            <label>Price (Rs) *</label>
+            <input type="number" name="price" value="{{ room.price }}" required min="1">
+        </div>
+        
+        <div class="form-group">
+            <label>Capacity (Persons) *</label>
+            <input type="number" name="capacity" value="{{ room.capacity }}" required min="1">
+        </div>
+    </div>
+    
+    <div class="form-group full">
+        <label>Description *</label>
+        <textarea name="description" required>{{ room.description }}</textarea>
+    </div>
+    
+    <div class="form-group full">
+        <label>Room Image</label>
+        {% if room.image %}
+            <img src="{{ room.image.url }}" alt="Current Image" class="current-image">
+            <p style="color: #666; margin: 10px 0;">Leave empty to keep current image</p>
+        {% endif %}
+        <input type="file" name="image" accept="image/*">
+    </div>
+    
+    <div class="form-group full">
+        <div class="checkbox-group">
+            <input type="checkbox" name="is_available" id="is_available" {% if room.is_available %}checked{% endif %}>
+            <label for="is_available" style="margin: 0;">Room is Available for Booking</label>
+        </div>
+    </div>
+    
+    <div class="button-group">
+        <button type="submit">💾 Update Room</button>
+        <a href="{% url 'manage_rooms' %}" class="cancel-link">❌ Cancel</a>
+    </div>
+</form>
+
+</body>
+</html>

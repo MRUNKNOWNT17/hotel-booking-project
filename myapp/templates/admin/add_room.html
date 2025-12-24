@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Add Room</title>
+<style>
+body { 
+    font-family: Arial; 
+    background: #eef2f7;
+    margin: 0;
+    padding: 20px;
+}
+form {
+    background: white;
+    max-width: 500px;
+    margin: 40px auto;
+    padding: 30px;
+    border-radius: 10px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+}
+h2 {
+    text-align: center;
+    color: #333;
+    margin-bottom: 25px;
+}
+label {
+    display: block;
+    margin-top: 15px;
+    font-weight: bold;
+    color: #555;
+}
+input, textarea, select, button {
+    width: 100%;
+    padding: 12px;
+    margin-top: 5px;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+    font-size: 14px;
+}
+textarea {
+    resize: vertical;
+    min-height: 100px;
+}
+button {
+    background: #2196f3;
+    color: white;
+    border: none;
+    cursor: pointer;
+    margin-top: 20px;
+    font-weight: bold;
+    transition: 0.3s;
+}
+button:hover {
+    background: #0d47a1;
+}
+.back-link {
+    display: block;
+    text-align: center;
+    margin-top: 15px;
+    color: #2196f3;
+    text-decoration: none;
+}
+</style>
+</head>
+<body>
+
+<form method="post" enctype="multipart/form-data">
+    <h2>Add New Room</h2>
+    {% csrf_token %}
+    
+    <label>Room Number *</label>
+    <input type="text" name="room_number" placeholder="e.g., 101, A-205" required>
+    
+    <label>Room Type *</label>
+    <select name="room_type" required>
+        <option value="">-- Select Type --</option>
+        <option value="Single">Single</option>
+        <option value="Double">Double</option>
+        <option value="Deluxe">Deluxe</option>
+    </select>
+
+    <label>Price (Rs) *</label>
+    <input type="number" name="price" placeholder="Price per night" required min="1">
+    
+    <label>Capacity (Persons) *</label>
+    <input type="number" name="capacity" placeholder="Number of persons" required min="1">
+    
+    <label>Description *</label>
+    <textarea name="description" placeholder="Room details and amenities..." required></textarea>
+    
+    <label>Room Image</label>
+    <input type="file" name="image" accept="image/*">
+
+    <button type="submit">Add Room</button>
+    
+    <a href="{% url 'admin_dashboard' %}" class="back-link">← Back to Dashboard</a>
+</form>
+
+</body>
+</html>

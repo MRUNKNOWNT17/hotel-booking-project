@@ -1,0 +1,384 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<style>
+    .booking-container {
+        max-width: 900px;
+        margin: 40px auto;
+        padding: 20px;
+    }
+
+    .booking-card {
+        background: white;
+        border-radius: 25px;
+        overflow: hidden;
+        box-shadow: 0 20px 60px rgba(0,0,0,0.15);
+        animation: slide-up 0.6s ease;
+    }
+
+    @keyframes slide-up {
+        from {
+            opacity: 0;
+            transform: translateY(50px);
+        }
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    .booking-header {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        padding: 40px;
+        color: white;
+        text-align: center;
+    }
+
+    .booking-header h1 {
+        font-size: 36px;
+        margin-bottom: 10px;
+    }
+
+    .booking-header p {
+        font-size: 18px;
+        opacity: 0.9;
+    }
+
+    .room-preview {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 30px;
+        padding: 40px;
+        background: #f8f9fa;
+        border-bottom: 3px solid #e0e0e0;
+    }
+
+    .room-image-preview {
+        width: 100%;
+        height: 300px;
+        border-radius: 15px;
+        overflow: hidden;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: white;
+        font-size: 80px;
+    }
+
+    .room-image-preview img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+    }
+
+    .room-info {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+    }
+
+    .room-info h2 {
+        font-size: 28px;
+        color: #333;
+        margin-bottom: 20px;
+    }
+
+    .info-item {
+        display: flex;
+        align-items: center;
+        gap: 15px;
+        margin: 12px 0;
+        font-size: 16px;
+        color: #666;
+    }
+
+    .info-icon {
+        width: 40px;
+        height: 40px;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 20px;
+    }
+
+    .price-highlight {
+        font-size: 32px;
+        font-weight: bold;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+    }
+
+    .booking-form {
+        padding: 40px;
+    }
+
+    .form-title {
+        font-size: 24px;
+        color: #333;
+        margin-bottom: 30px;
+        text-align: center;
+    }
+
+    .form-row {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 25px;
+        margin-bottom: 30px;
+    }
+
+    .form-group {
+        position: relative;
+    }
+
+    .form-group label {
+        display: block;
+        margin-bottom: 10px;
+        font-weight: 600;
+        color: #333;
+        font-size: 14px;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+    }
+
+    .form-group input {
+        width: 100%;
+        padding: 15px 20px;
+        border: 2px solid #e0e0e0;
+        border-radius: 12px;
+        font-size: 16px;
+        transition: all 0.3s ease;
+        background: #f8f9fa;
+    }
+
+    .form-group input:focus {
+        outline: none;
+        border-color: #667eea;
+        background: white;
+        box-shadow: 0 0 0 4px rgba(102, 126, 234, 0.1);
+        transform: translateY(-2px);
+    }
+
+    .date-icon {
+        position: absolute;
+        right: 15px;
+        top: 45px;
+        font-size: 20px;
+        pointer-events: none;
+    }
+
+    .submit-section {
+        text-align: center;
+        margin-top: 40px;
+    }
+
+    .submit-btn {
+        padding: 18px 60px;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        color: white;
+        border: none;
+        border-radius: 12px;
+        font-size: 18px;
+        font-weight: bold;
+        cursor: pointer;
+        transition: all 0.4s ease;
+        box-shadow: 0 10px 30px rgba(102, 126, 234, 0.3);
+        position: relative;
+        overflow: hidden;
+    }
+
+    .submit-btn::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: -100%;
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+        transition: left 0.6s ease;
+    }
+
+    .submit-btn:hover::before {
+        left: 100%;
+    }
+
+    .submit-btn:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 15px 40px rgba(102, 126, 234, 0.4);
+    }
+
+    .back-link {
+        display: inline-block;
+        margin-top: 20px;
+        color: #667eea;
+        text-decoration: none;
+        font-weight: 600;
+        transition: all 0.3s ease;
+    }
+
+    .back-link:hover {
+        transform: translateX(-5px);
+    }
+
+    .info-box {
+        background: #e3f2fd;
+        border-left: 4px solid #2196f3;
+        padding: 20px;
+        border-radius: 10px;
+        margin: 20px 0;
+    }
+
+    .info-box h3 {
+        color: #1976d2;
+        margin-bottom: 10px;
+        font-size: 16px;
+    }
+
+    .info-box p {
+        color: #555;
+        line-height: 1.6;
+        margin: 5px 0;
+    }
+
+    @media (max-width: 768px) {
+        .room-preview {
+            grid-template-columns: 1fr;
+        }
+
+        .form-row {
+            grid-template-columns: 1fr;
+        }
+
+        .booking-header h1 {
+            font-size: 28px;
+        }
+    }
+</style>
+
+<div class="booking-container">
+    <div class="booking-card">
+        <!-- Header -->
+        <div class="booking-header">
+            <h1>🎉 Book Your Stay</h1>
+            <p>You're one step away from a wonderful experience!</p>
+        </div>
+
+        <!-- Room Preview -->
+        <div class="room-preview">
+            <div class="room-image-preview">
+                {% if room.image %}
+                    <img src="{{ room.image.url }}" alt="{{ room.room_type }} Room">
+                {% else %}
+                    🏨
+                {% endif %}
+            </div>
+
+            <div class="room-info">
+                <h2>Room {{ room.room_number }}</h2>
+                
+                <div class="info-item">
+                    <div class="info-icon">🏷️</div>
+                    <div>
+                        <strong>Type:</strong> {{ room.room_type }}
+                    </div>
+                </div>
+
+                <div class="info-item">
+                    <div class="info-icon">👥</div>
+                    <div>
+                        <strong>Capacity:</strong> {{ room.capacity }} person{{ room.capacity|pluralize }}
+                    </div>
+                </div>
+
+                <div class="info-item">
+                    <div class="info-icon">💰</div>
+                    <div>
+                        <strong>Price:</strong> <span class="price-highlight">Rs {{ room.price }}</span> per night
+                    </div>
+                </div>
+
+                <div class="info-item">
+                    <div class="info-icon">📝</div>
+                    <div>
+                        {{ room.description }}
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Booking Form -->
+        <div class="booking-form">
+            <h2 class="form-title">Select Your Dates</h2>
+
+            <div class="info-box">
+                <h3>📌 Booking Information</h3>
+                <p>✓ Your booking will be submitted for admin approval</p>
+                <p>✓ You'll receive a confirmation once approved</p>
+                <p>✓ Check-out time must be after check-in time</p>
+            </div>
+
+            <form method="post">
+                {% csrf_token %}
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="check_in">Check-In Date</label>
+                        <input 
+                            type="date" 
+                            name="check_in" 
+                            id="check_in" 
+                            required
+                            min="{{ today|date:'Y-m-d' }}"
+                        >
+                        <span class="date-icon">📅</span>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="check_out">Check-Out Date</label>
+                        <input 
+                            type="date" 
+                            name="check_out" 
+                            id="check_out" 
+                            required
+                            min="{{ today|date:'Y-m-d' }}"
+                        >
+                        <span class="date-icon">📅</span>
+                    </div>
+                </div>
+
+                <div class="submit-section">
+                    <button type="submit" class="submit-btn">
+                        🎯 Confirm Booking
+                    </button>
+                    <br>
+                    <a href="{% url 'rooms' %}" class="back-link">← Back to Rooms</a>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<script>
+    // Set minimum date for check-out based on check-in
+    const checkIn = document.getElementById('check_in');
+    const checkOut = document.getElementById('check_out');
+
+    checkIn.addEventListener('change', function() {
+        const selectedDate = new Date(this.value);
+        selectedDate.setDate(selectedDate.getDate() + 1);
+        const minCheckOut = selectedDate.toISOString().split('T')[0];
+        checkOut.min = minCheckOut;
+        
+        // Clear check-out if it's before new minimum
+        if (checkOut.value && checkOut.value < minCheckOut) {
+            checkOut.value = '';
+        }
+    });
+</script>
+
+{% endblock %}

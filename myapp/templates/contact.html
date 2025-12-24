@@ -1,0 +1,422 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<style>
+    .contact-container {
+        min-height: 80vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        padding: 40px 20px;
+        position: relative;
+        overflow: hidden;
+    }
+
+    /* Animated Background */
+    .contact-container::before {
+        content: '';
+        position: absolute;
+        top: -50%;
+        left: -50%;
+        width: 200%;
+        height: 200%;
+        background: linear-gradient(
+            45deg,
+            #667eea 0%,
+            #764ba2 25%,
+            #f093fb 50%,
+            #4facfe 75%,
+            #00f2fe 100%
+        );
+        animation: gradient-shift 15s ease infinite;
+        opacity: 0.1;
+        z-index: 0;
+    }
+
+    @keyframes gradient-shift {
+        0%, 100% { transform: translate(0, 0) rotate(0deg); }
+        25% { transform: translate(10%, 10%) rotate(90deg); }
+        50% { transform: translate(-10%, 10%) rotate(180deg); }
+        75% { transform: translate(-10%, -10%) rotate(270deg); }
+    }
+
+    /* Phone Icon Container */
+    .phone-trigger {
+        position: relative;
+        z-index: 1;
+        cursor: pointer;
+        transition: all 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+    }
+
+    .phone-icon {
+        width: 120px;
+        height: 120px;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        box-shadow: 0 20px 60px rgba(102, 126, 234, 0.4);
+        position: relative;
+        animation: float 3s ease-in-out infinite;
+    }
+
+    .phone-icon::before {
+        content: '📞';
+        font-size: 50px;
+        animation: ring 2s ease-in-out infinite;
+    }
+
+    .phone-icon::after {
+        content: '';
+        position: absolute;
+        width: 100%;
+        height: 100%;
+        border-radius: 50%;
+        border: 3px solid #667eea;
+        animation: pulse 2s ease-out infinite;
+    }
+
+    @keyframes float {
+        0%, 100% { transform: translateY(0px); }
+        50% { transform: translateY(-20px); }
+    }
+
+    @keyframes ring {
+        0%, 100% { transform: rotate(0deg); }
+        10%, 30% { transform: rotate(-15deg); }
+        20%, 40% { transform: rotate(15deg); }
+    }
+
+    @keyframes pulse {
+        0% {
+            transform: scale(1);
+            opacity: 1;
+        }
+        100% {
+            transform: scale(1.5);
+            opacity: 0;
+        }
+    }
+
+    .phone-text {
+        margin-top: 20px;
+        font-size: 18px;
+        font-weight: bold;
+        color: #667eea;
+        text-align: center;
+        animation: fade-in-out 2s ease-in-out infinite;
+    }
+
+    @keyframes fade-in-out {
+        0%, 100% { opacity: 0.6; }
+        50% { opacity: 1; }
+    }
+
+    /* Contact Form */
+    .contact-form-container {
+        position: relative;
+        z-index: 1;
+        background: white;
+        padding: 50px;
+        border-radius: 30px;
+        box-shadow: 0 30px 80px rgba(0, 0, 0, 0.15);
+        max-width: 600px;
+        width: 100%;
+        opacity: 0;
+        transform: scale(0.8) rotateX(-90deg);
+        pointer-events: none;
+        transition: all 0.6s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+    }
+
+    .contact-form-container.active {
+        opacity: 1;
+        transform: scale(1) rotateX(0deg);
+        pointer-events: all;
+    }
+
+    .phone-trigger.hidden {
+        opacity: 0;
+        transform: scale(0) rotate(180deg);
+        pointer-events: none;
+    }
+
+    .form-header {
+        text-align: center;
+        margin-bottom: 40px;
+    }
+
+    .form-header h1 {
+        font-size: 36px;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+        margin-bottom: 10px;
+        animation: slide-down 0.8s ease;
+    }
+
+    @keyframes slide-down {
+        from {
+            opacity: 0;
+            transform: translateY(-30px);
+        }
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    .form-header p {
+        color: #666;
+        font-size: 16px;
+    }
+
+    .form-group {
+        margin-bottom: 25px;
+        animation: fade-in-up 0.6s ease backwards;
+    }
+
+    .form-group:nth-child(1) { animation-delay: 0.1s; }
+    .form-group:nth-child(2) { animation-delay: 0.2s; }
+    .form-group:nth-child(3) { animation-delay: 0.3s; }
+
+    @keyframes fade-in-up {
+        from {
+            opacity: 0;
+            transform: translateY(30px);
+        }
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    .form-group label {
+        display: block;
+        margin-bottom: 8px;
+        font-weight: 600;
+        color: #333;
+        font-size: 14px;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+    }
+
+    .form-group input,
+    .form-group textarea {
+        width: 100%;
+        padding: 15px 20px;
+        border: 2px solid #e0e0e0;
+        border-radius: 12px;
+        font-size: 16px;
+        transition: all 0.3s ease;
+        background: #f8f9fa;
+    }
+
+    .form-group input:focus,
+    .form-group textarea:focus {
+        outline: none;
+        border-color: #667eea;
+        background: white;
+        box-shadow: 0 0 0 4px rgba(102, 126, 234, 0.1);
+        transform: translateY(-2px);
+    }
+
+    .form-group textarea {
+        resize: vertical;
+        min-height: 120px;
+        font-family: Arial, sans-serif;
+    }
+
+    .submit-btn {
+        width: 100%;
+        padding: 18px;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        color: white;
+        border: none;
+        border-radius: 12px;
+        font-size: 18px;
+        font-weight: bold;
+        cursor: pointer;
+        transition: all 0.4s ease;
+        box-shadow: 0 10px 30px rgba(102, 126, 234, 0.3);
+        position: relative;
+        overflow: hidden;
+        animation: fade-in-up 0.6s ease 0.4s backwards;
+    }
+
+    .submit-btn::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: -100%;
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+        transition: left 0.6s ease;
+    }
+
+    .submit-btn:hover::before {
+        left: 100%;
+    }
+
+    .submit-btn:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 15px 40px rgba(102, 126, 234, 0.4);
+    }
+
+    .submit-btn:active {
+        transform: translateY(-1px);
+    }
+
+    .close-btn {
+        position: absolute;
+        top: 20px;
+        right: 20px;
+        width: 40px;
+        height: 40px;
+        background: #f8f9fa;
+        border: none;
+        border-radius: 50%;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 24px;
+        color: #666;
+        transition: all 0.3s ease;
+    }
+
+    .close-btn:hover {
+        background: #667eea;
+        color: white;
+        transform: rotate(90deg);
+    }
+
+    /* Input Animation Effects */
+    .form-group {
+        position: relative;
+    }
+
+    .form-group input:not(:placeholder-shown) ~ .floating-label,
+    .form-group textarea:not(:placeholder-shown) ~ .floating-label {
+        transform: translateY(-30px) scale(0.85);
+        color: #667eea;
+    }
+
+    /* Decorative Elements */
+    .deco-circle {
+        position: absolute;
+        border-radius: 50%;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        opacity: 0.1;
+        animation: float-random 10s ease-in-out infinite;
+    }
+
+    .deco-circle:nth-child(1) {
+        width: 100px;
+        height: 100px;
+        top: 10%;
+        left: 10%;
+        animation-delay: 0s;
+    }
+
+    .deco-circle:nth-child(2) {
+        width: 150px;
+        height: 150px;
+        top: 60%;
+        right: 10%;
+        animation-delay: 2s;
+    }
+
+    .deco-circle:nth-child(3) {
+        width: 80px;
+        height: 80px;
+        bottom: 20%;
+        left: 15%;
+        animation-delay: 4s;
+    }
+
+    @keyframes float-random {
+        0%, 100% { transform: translate(0, 0); }
+        25% { transform: translate(20px, -20px); }
+        50% { transform: translate(-20px, 20px); }
+        75% { transform: translate(20px, 20px); }
+    }
+
+    @media (max-width: 768px) {
+        .contact-form-container {
+            padding: 30px 20px;
+        }
+        
+        .form-header h1 {
+            font-size: 28px;
+        }
+    }
+</style>
+
+<div class="contact-container">
+    <!-- Decorative Background Circles -->
+    <div class="deco-circle"></div>
+    <div class="deco-circle"></div>
+    <div class="deco-circle"></div>
+
+    <!-- Phone Icon Trigger -->
+    <div class="phone-trigger" id="phoneTrigger">
+        <div class="phone-icon"></div>
+        <div class="phone-text">Click to Contact Us</div>
+    </div>
+
+    <!-- Contact Form -->
+    <div class="contact-form-container" id="contactForm">
+        <button class="close-btn" id="closeBtn" type="button">✕</button>
+        
+        <div class="form-header">
+            <h1>Get in Touch</h1>
+            <p>We'd love to hear from you! Send us a message.</p>
+        </div>
+
+        <form method="post">
+            {% csrf_token %}
+            
+            <div class="form-group">
+                <label for="name">Your Name</label>
+                <input type="text" name="name" id="name" placeholder="Enter your full name" required>
+            </div>
+
+            <div class="form-group">
+                <label for="email">Email Address</label>
+                <input type="email" name="email" id="email" placeholder="your.email@example.com" required>
+            </div>
+
+            <div class="form-group">
+                <label for="message">Your Message</label>
+                <textarea name="message" id="message" rows="5" placeholder="Tell us what's on your mind..." required></textarea>
+            </div>
+
+            <button type="submit" class="submit-btn">Send Message ✈️</button>
+        </form>
+    </div>
+</div>
+
+<script>
+    const phoneTrigger = document.getElementById('phoneTrigger');
+    const contactForm = document.getElementById('contactForm');
+    const closeBtn = document.getElementById('closeBtn');
+
+    phoneTrigger.addEventListener('click', function() {
+        phoneTrigger.classList.add('hidden');
+        setTimeout(() => {
+            contactForm.classList.add('active');
+        }, 300);
+    });
+
+    closeBtn.addEventListener('click', function() {
+        contactForm.classList.remove('active');
+        setTimeout(() => {
+            phoneTrigger.classList.remove('hidden');
+        }, 300);
+    });
+</script>
+
+{% endblock %}

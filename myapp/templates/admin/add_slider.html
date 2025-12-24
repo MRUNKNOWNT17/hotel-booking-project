@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Add Slider</title>
+<style>
+body { 
+    font-family: Arial; 
+    background: #f4f6fb; 
+    padding: 20px;
+    margin: 0;
+}
+
+.header {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    padding: 30px;
+    border-radius: 15px;
+    margin-bottom: 30px;
+    text-align: center;
+}
+
+.header h1 {
+    margin: 0;
+    font-size: 32px;
+}
+
+form {
+    background: white;
+    max-width: 700px;
+    margin: 0 auto;
+    padding: 40px;
+    border-radius: 15px;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+}
+
+.info-box {
+    background: #e3f2fd;
+    padding: 20px;
+    border-radius: 10px;
+    margin-bottom: 30px;
+    border-left: 4px solid #2196f3;
+}
+
+.info-box h4 {
+    margin: 0 0 10px 0;
+    color: #1976d2;
+    font-size: 16px;
+}
+
+.info-box ul {
+    margin: 0;
+    padding-left: 20px;
+}
+
+.info-box li {
+    color: #555;
+    margin: 5px 0;
+    line-height: 1.6;
+}
+
+.form-group { 
+    margin-bottom: 20px;
+}
+
+label { 
+    display: block; 
+    margin-bottom: 8px; 
+    font-weight: 600;
+    color: #333;
+    font-size: 14px;
+}
+
+input, textarea { 
+    width: 100%; 
+    padding: 12px; 
+    border: 2px solid #e0e0e0; 
+    border-radius: 8px;
+    font-size: 15px;
+    transition: all 0.3s ease;
+    box-sizing: border-box;
+}
+
+input:focus, textarea:focus {
+    outline: none;
+    border-color: #667eea;
+    box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+}
+
+textarea { 
+    min-height: 100px;
+    resize: vertical;
+    font-family: Arial, sans-serif;
+}
+
+.checkbox-group {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: #f8f9fa;
+    padding: 15px;
+    border-radius: 8px;
+}
+
+.checkbox-group input[type="checkbox"] {
+    width: auto;
+    cursor: pointer;
+}
+
+.checkbox-group label {
+    margin: 0;
+    cursor: pointer;
+    user-select: none;
+}
+
+.button-group {
+    display: flex;
+    gap: 15px;
+    margin-top: 30px;
+}
+
+button {
+    flex: 1;
+    padding: 15px;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    border: none;
+    border-radius: 10px;
+    font-weight: bold;
+    font-size: 16px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 25px rgba(102, 126, 234, 0.3);
+}
+
+.cancel-link {
+    flex: 1;
+    padding: 15px;
+    background: #f44336;
+    color: white;
+    border-radius: 10px;
+    font-weight: bold;
+    font-size: 16px;
+    text-align: center;
+    text-decoration: none;
+    transition: all 0.3s ease;
+    display: block;
+}
+
+.cancel-link:hover {
+    background: #da190b;
+    transform: translateY(-2px);
+}
+
+.form-helper {
+    font-size: 13px;
+    color: #666;
+    margin-top: 5px;
+}
+
+@media (max-width: 768px) {
+    body {
+        padding: 10px;
+    }
+
+    form {
+        padding: 25px;
+    }
+
+    .button-group {
+        flex-direction: column;
+    }
+}
+</style>
+</head>
+<body>
+
+<div class="header">
+    <h1>🎞️ Add New Homepage Slider</h1>
+</div>
+
+<form method="post" enctype="multipart/form-data">
+    {% csrf_token %}
+    
+    <div class="info-box">
+        <h4>💡 Slider Guidelines:</h4>
+        <ul>
+            <li>Use high-quality images (Recommended size: 1920x600px)</li>
+            <li>Lower order number appears first (0 = first slide)</li>
+            <li>Button link can be: /rooms/, /contact/, or any page URL</li>
+            <li>Only active sliders will be displayed on homepage</li>
+            <li>Auto-rotates every 5 seconds</li>
+        </ul>
+    </div>
+    
+    <div class="form-group">
+        <label for="title">Slider Title *</label>
+        <input 
+            type="text" 
+            id="title"
+            name="title" 
+            placeholder="e.g., Welcome to Hotel Miramar SG" 
+            required
+            maxlength="200"
+        >
+        <div class="form-helper">Eye-catching title for the slider</div>
+    </div>
+    
+    <div class="form-group">
+        <label for="description">Description *</label>
+        <textarea 
+            id="description"
+            name="description" 
+            placeholder="Brief description of the offer, feature, or welcome message..." 
+            required
+        ></textarea>
+        <div class="form-helper">Engaging description (2-3 sentences recommended)</div>
+    </div>
+    
+    <div class="form-group">
+        <label for="image">Slider Image *</label>
+        <input 
+            type="file" 
+            id="image"
+            name="image" 
+            accept="image/*" 
+            required
+        >
+        <div class="form-helper">Upload a high-quality image (JPG, PNG) - Landscape orientation works best</div>
+    </div>
+    
+    <div class="form-group">
+        <label for="button_text">Button Text</label>
+        <input 
+            type="text" 
+            id="button_text"
+            name="button_text" 
+            value="Learn More" 
+            placeholder="e.g., Book Now, View Rooms, Explore"
+            maxlength="50"
+        >
+        <div class="form-helper">Text displayed on the call-to-action button</div>
+    </div>
+    
+    <div class="form-group">
+        <label for="button_link">Button Link</label>
+        <input 
+            type="text" 
+            id="button_link"
+            name="button_link" 
+            value="/rooms/" 
+            placeholder="e.g., /rooms/, /contact/, https://example.com"
+        >
+        <div class="form-helper">Where the button should redirect (use # for no link)</div>
+    </div>
+    
+    <div class="form-group">
+        <label for="order">Display Order</label>
+        <input 
+            type="number" 
+            id="order"
+            name="order" 
+            value="0" 
+            min="0"
+            max="100"
+        >
+        <div class="form-helper">0 = First slide, 1 = Second slide, etc.</div>
+    </div>
+    
+    <div class="form-group">
+        <div class="checkbox-group">
+            <input 
+                type="checkbox" 
+                name="is_active" 
+                id="is_active" 
+                checked
+            >
+            <label for="is_active">
+                <strong>✓ Active</strong> - Display this slider on the homepage
+            </label>
+        </div>
+    </div>
+    
+    <div class="button-group">
+        <button type="submit">
+            ➕ Add Slider
+        </button>
+        <a href="{% url 'manage_sliders' %}" class="cancel-link">
+            ❌ Cancel
+        </a>
+    </div>
+</form>
+
+</body>
+</html>

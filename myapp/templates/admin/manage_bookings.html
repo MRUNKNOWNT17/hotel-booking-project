@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Manage Bookings</title>
+<style>
+body {
+    font-family: Arial;
+    background: #f4f6fb;
+    margin: 0;
+    padding: 20px;
+}
+
+.header {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    padding: 30px;
+    border-radius: 15px;
+    margin-bottom: 30px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.header h1 {
+    margin: 0;
+    font-size: 32px;
+}
+
+.back-btn {
+    background: white;
+    color: #667eea;
+    padding: 12px 25px;
+    border-radius: 10px;
+    text-decoration: none;
+    font-weight: bold;
+    transition: all 0.3s ease;
+}
+
+.back-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(255,255,255,0.3);
+}
+
+.filter-section {
+    background: white;
+    padding: 20px;
+    border-radius: 15px;
+    margin-bottom: 20px;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+    display: flex;
+    gap: 15px;
+    align-items: center;
+}
+
+.filter-btn {
+    padding: 10px 20px;
+    border: 2px solid #e0e0e0;
+    background: white;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.filter-btn.active {
+    background: #667eea;
+    color: white;
+    border-color: #667eea;
+}
+
+.bookings-container {
+    background: white;
+    border-radius: 15px;
+    padding: 30px;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+thead {
+    background: #f8f9fa;
+}
+
+th {
+    padding: 15px;
+    text-align: left;
+    font-weight: 600;
+    color: #333;
+    border-bottom: 2px solid #e0e0e0;
+}
+
+td {
+    padding: 15px;
+    border-bottom: 1px solid #f0f0f0;
+}
+
+tr:hover {
+    background: #f8f9fa;
+}
+
+.status-badge {
+    padding: 6px 15px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+    display: inline-block;
+}
+
+.status-pending {
+    background: #fff3cd;
+    color: #856404;
+}
+
+.status-approved {
+    background: #d4edda;
+    color: #155724;
+}
+
+.status-cancelled {
+    background: #f8d7da;
+    color: #721c24;
+}
+
+.action-btn {
+    padding: 8px 15px;
+    margin: 0 5px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 600;
+    display: inline-block;
+    transition: all 0.3s ease;
+}
+
+.approve-btn {
+    background: #4caf50;
+    color: white;
+}
+
+.approve-btn:hover {
+    background: #45a049;
+    transform: translateY(-2px);
+}
+
+.cancel-btn {
+    background: #f44336;
+    color: white;
+}
+
+.cancel-btn:hover {
+    background: #da190b;
+    transform: translateY(-2px);
+}
+
+.no-bookings {
+    text-align: center;
+    padding: 60px;
+    color: #666;
+}
+</style>
+</head>
+<body>
+
+<div class="header">
+    <h1>📋 Manage Bookings</h1>
+    <a href="{% url 'admin_dashboard' %}" class="back-btn">← Back to Dashboard</a>
+</div>
+
+<div class="filter-section">
+    <span><strong>Filter:</strong></span>
+    <button class="filter-btn active" onclick="filterBookings('all')">All</button>
+    <button class="filter-btn" onclick="filterBookings('Pending')">Pending</button>
+    <button class="filter-btn" onclick="filterBookings('Approved')">Approved</button>
+    <button class="filter-btn" onclick="filterBookings('Cancelled')">Cancelled</button>
+</div>
+
+<div class="bookings-container">
+    {% if bookings %}
+    <table id="bookingsTable">
+        <thead>
+            <tr>
+                <th>Customer</th>
+                <th>Room</th>
+                <th>Check-In</th>
+                <th>Check-Out</th>
+                <th>Status</th>
+                <th>Booked At</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for booking in bookings %}
+            <tr data-status="{{ booking.status }}">
+                <td>
+                    <strong>{{ booking.user.username }}</strong><br>
+                    <small>{{ booking.user.email }}</small>
+                </td>
+                <td>
+                    <strong>Room {{ booking.room.room_number }}</strong><br>
+                    <small>{{ booking.room.room_type }}</small>
+                </td>
+                <td>{{ booking.check_in|date:"d M, Y" }}</td>
+                <td>{{ booking.check_out|date:"d M, Y" }}</td>
+                <td>
+                    <span class="status-badge status-{{ booking.status|lower }}">
+                        {{ booking.status }}
+                    </span>
+                </td>
+                <td>{{ booking.booked_at|date:"d M, Y" }}</td>
+                <td>
+                    {% if booking.status == 'Pending' %}
+                        <a href="{% url 'approve_booking_admin' booking.id %}" 
+                           class="action-btn approve-btn"
+                           onclick="return confirm('Approve this booking?')">
+                            ✓ Approve
+                        </a>
+                        <a href="{% url 'cancel_booking_admin' booking.id %}" 
+                           class="action-btn cancel-btn"
+                           onclick="return confirm('Cancel this booking?')">
+                            ✗ Cancel
+                        </a>
+                    {% else %}
+                        <span style="color: #999;">No actions</span>
+                    {% endif %}
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    {% else %}
+    <div class="no-bookings">
+        <h2>📭 No Bookings Found</h2>
+        <p>There are no bookings in the system yet.</p>
+    </div>
+    {% endif %}
+</div>
+
+<script>
+function filterBookings(status) {
+    const buttons = document.querySelectorAll('.filter-btn');
+    const rows = document.querySelectorAll('#bookingsTable tbody tr');
+    
+    buttons.forEach(btn => btn.classList.remove('active'));
+    event.target.classList.add('active');
+    
+    rows.forEach(row => {
+        if (status === 'all' || row.dataset.status === status) {
+            row.style.display = '';
+        } else {
+            row.style.display = 'none';
+        }
+    });
+}
+</script>
+
+</body>
+</html>

@@ -1,0 +1,685 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<style>
+    * {
+        box-sizing: border-box;
+    }
+
+    .feedback-wrapper {
+        min-height: 90vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 40px 20px;
+        position: relative;
+        overflow: hidden;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    }
+
+    /* Animated Background Particles */
+    .particle {
+        position: absolute;
+        border-radius: 50%;
+        background: rgba(255, 255, 255, 0.1);
+        animation: float-particles 15s infinite ease-in-out;
+    }
+
+    .particle:nth-child(1) {
+        width: 80px;
+        height: 80px;
+        top: 10%;
+        left: 10%;
+        animation-delay: 0s;
+    }
+
+    .particle:nth-child(2) {
+        width: 120px;
+        height: 120px;
+        top: 70%;
+        right: 10%;
+        animation-delay: 2s;
+    }
+
+    .particle:nth-child(3) {
+        width: 60px;
+        height: 60px;
+        bottom: 20%;
+        left: 20%;
+        animation-delay: 4s;
+    }
+
+    .particle:nth-child(4) {
+        width: 100px;
+        height: 100px;
+        top: 40%;
+        right: 30%;
+        animation-delay: 6s;
+    }
+
+    @keyframes float-particles {
+        0%, 100% {
+            transform: translate(0, 0) scale(1);
+            opacity: 0.3;
+        }
+        25% {
+            transform: translate(30px, -30px) scale(1.1);
+            opacity: 0.5;
+        }
+        50% {
+            transform: translate(-30px, 30px) scale(0.9);
+            opacity: 0.4;
+        }
+        75% {
+            transform: translate(30px, 30px) scale(1.05);
+            opacity: 0.6;
+        }
+    }
+
+    /* Main Container */
+    .feedback-container {
+        position: relative;
+        z-index: 10;
+        width: 100%;
+        max-width: 900px;
+        background: white;
+        border-radius: 30px;
+        box-shadow: 0 30px 80px rgba(0, 0, 0, 0.3);
+        overflow: hidden;
+        animation: slide-in 0.8s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+    }
+
+    @keyframes slide-in {
+        from {
+            opacity: 0;
+            transform: translateY(100px) scale(0.8);
+        }
+        to {
+            opacity: 1;
+            transform: translateY(0) scale(1);
+        }
+    }
+
+    /* Header Section */
+    .feedback-header {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        padding: 60px 40px;
+        text-align: center;
+        position: relative;
+        overflow: hidden;
+    }
+
+    .feedback-header::before {
+        content: '';
+        position: absolute;
+        width: 200%;
+        height: 200%;
+        top: -50%;
+        left: -50%;
+        background: radial-gradient(circle, rgba(255,255,255,0.1) 10%, transparent 10%);
+        background-size: 50px 50px;
+        animation: pattern-move 20s linear infinite;
+    }
+
+    @keyframes pattern-move {
+        0% {
+            transform: translate(0, 0);
+        }
+        100% {
+            transform: translate(50px, 50px);
+        }
+    }
+
+    .feedback-icon-container {
+        position: relative;
+        z-index: 1;
+        margin-bottom: 20px;
+    }
+
+    .feedback-icon {
+        font-size: 80px;
+        display: inline-block;
+        animation: bounce-icon 2s ease-in-out infinite;
+    }
+
+    @keyframes bounce-icon {
+        0%, 100% {
+            transform: translateY(0) rotate(0deg);
+        }
+        25% {
+            transform: translateY(-15px) rotate(-5deg);
+        }
+        75% {
+            transform: translateY(-5px) rotate(5deg);
+        }
+    }
+
+    .feedback-header h1 {
+        position: relative;
+        z-index: 1;
+        color: white;
+        font-size: 42px;
+        margin-bottom: 15px;
+        text-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+        animation: fade-in-down 0.8s ease 0.2s backwards;
+    }
+
+    .feedback-header p {
+        position: relative;
+        z-index: 1;
+        color: rgba(255, 255, 255, 0.95);
+        font-size: 18px;
+        line-height: 1.6;
+        animation: fade-in-down 0.8s ease 0.4s backwards;
+    }
+
+    @keyframes fade-in-down {
+        from {
+            opacity: 0;
+            transform: translateY(-30px);
+        }
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    /* Rating Stars Section */
+    .rating-section {
+        padding: 40px;
+        text-align: center;
+        background: #f8f9fa;
+        border-bottom: 2px solid #e0e0e0;
+        animation: fade-in 0.8s ease 0.6s backwards;
+    }
+
+    @keyframes fade-in {
+        from {
+            opacity: 0;
+        }
+        to {
+            opacity: 1;
+        }
+    }
+
+    .rating-section h3 {
+        color: #333;
+        font-size: 20px;
+        margin-bottom: 20px;
+    }
+
+    .star-rating {
+        display: inline-flex;
+        gap: 10px;
+        font-size: 50px;
+        cursor: pointer;
+    }
+
+    .star {
+        transition: all 0.3s ease;
+        filter: grayscale(100%);
+        opacity: 0.3;
+    }
+
+    .star:hover,
+    .star.active {
+        filter: grayscale(0%);
+        opacity: 1;
+        transform: scale(1.2) rotate(15deg);
+    }
+
+    .star:hover ~ .star {
+        filter: grayscale(100%);
+        opacity: 0.3;
+        transform: scale(1);
+    }
+
+    /* Form Section */
+    .feedback-form {
+        padding: 50px;
+        animation: fade-in-up 0.8s ease 0.8s backwards;
+    }
+
+    @keyframes fade-in-up {
+        from {
+            opacity: 0;
+            transform: translateY(30px);
+        }
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    .form-label {
+        display: block;
+        font-size: 18px;
+        font-weight: 600;
+        color: #333;
+        margin-bottom: 15px;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+    }
+
+    .textarea-container {
+        position: relative;
+        margin-bottom: 30px;
+    }
+
+    .feedback-textarea {
+        width: 100%;
+        min-height: 200px;
+        padding: 20px;
+        border: 3px solid #e0e0e0;
+        border-radius: 15px;
+        font-size: 16px;
+        font-family: Arial, sans-serif;
+        resize: vertical;
+        transition: all 0.4s ease;
+        background: #f8f9fa;
+        line-height: 1.6;
+    }
+
+    .feedback-textarea:focus {
+        outline: none;
+        border-color: #667eea;
+        background: white;
+        box-shadow: 0 0 0 6px rgba(102, 126, 234, 0.1);
+        transform: translateY(-3px);
+    }
+
+    .char-counter {
+        position: absolute;
+        bottom: 15px;
+        right: 20px;
+        font-size: 12px;
+        color: #999;
+        background: white;
+        padding: 5px 10px;
+        border-radius: 15px;
+        pointer-events: none;
+    }
+
+    /* Emoji Quick Reactions */
+    .quick-reactions {
+        margin-bottom: 30px;
+        text-align: center;
+    }
+
+    .quick-reactions h4 {
+        font-size: 16px;
+        color: #666;
+        margin-bottom: 15px;
+    }
+
+    .emoji-buttons {
+        display: flex;
+        justify-content: center;
+        gap: 15px;
+        flex-wrap: wrap;
+    }
+
+    .emoji-btn {
+        width: 60px;
+        height: 60px;
+        border: 3px solid #e0e0e0;
+        background: white;
+        border-radius: 50%;
+        font-size: 30px;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .emoji-btn:hover {
+        transform: scale(1.15) rotate(10deg);
+        border-color: #667eea;
+        box-shadow: 0 5px 20px rgba(102, 126, 234, 0.3);
+    }
+
+    .emoji-btn.selected {
+        border-color: #667eea;
+        background: #667eea;
+        transform: scale(1.2);
+    }
+
+    /* Submit Button */
+    .submit-section {
+        text-align: center;
+    }
+
+    .submit-btn {
+        position: relative;
+        padding: 20px 60px;
+        font-size: 20px;
+        font-weight: bold;
+        color: white;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        border: none;
+        border-radius: 50px;
+        cursor: pointer;
+        box-shadow: 0 15px 40px rgba(102, 126, 234, 0.4);
+        transition: all 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+        overflow: hidden;
+    }
+
+    .submit-btn::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: -100%;
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+        transition: left 0.6s ease;
+    }
+
+    .submit-btn:hover::before {
+        left: 100%;
+    }
+
+    .submit-btn:hover {
+        transform: translateY(-5px) scale(1.05);
+        box-shadow: 0 20px 50px rgba(102, 126, 234, 0.5);
+    }
+
+    .submit-btn:active {
+        transform: translateY(-2px) scale(1.02);
+    }
+
+    .submit-btn .btn-icon {
+        display: inline-block;
+        margin-left: 10px;
+        transition: transform 0.3s ease;
+    }
+
+    .submit-btn:hover .btn-icon {
+        transform: translateX(5px);
+    }
+
+    /* Success Animation */
+    .success-message {
+        display: none;
+        text-align: center;
+        padding: 40px;
+        animation: success-pop 0.6s ease;
+    }
+
+    .success-message.show {
+        display: block;
+    }
+
+    @keyframes success-pop {
+        0% {
+            transform: scale(0);
+            opacity: 0;
+        }
+        50% {
+            transform: scale(1.1);
+        }
+        100% {
+            transform: scale(1);
+            opacity: 1;
+        }
+    }
+
+    .success-icon {
+        font-size: 100px;
+        margin-bottom: 20px;
+        animation: rotate-success 0.8s ease;
+    }
+
+    @keyframes rotate-success {
+        from {
+            transform: rotate(0deg) scale(0);
+        }
+        to {
+            transform: rotate(360deg) scale(1);
+        }
+    }
+
+    .success-message h2 {
+        color: #4caf50;
+        font-size: 32px;
+        margin-bottom: 15px;
+    }
+
+    .success-message p {
+        color: #666;
+        font-size: 18px;
+    }
+
+    /* Tips Section */
+    .feedback-tips {
+        background: #f0f7ff;
+        padding: 30px;
+        margin: 30px 0;
+        border-radius: 15px;
+        border-left: 5px solid #2196f3;
+    }
+
+    .feedback-tips h4 {
+        color: #2196f3;
+        font-size: 18px;
+        margin-bottom: 15px;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+    }
+
+    .feedback-tips ul {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+    }
+
+    .feedback-tips li {
+        padding: 8px 0;
+        color: #555;
+        line-height: 1.6;
+    }
+
+    .feedback-tips li::before {
+        content: '✓';
+        color: #4caf50;
+        font-weight: bold;
+        margin-right: 10px;
+    }
+
+    @media (max-width: 768px) {
+        .feedback-header {
+            padding: 40px 20px;
+        }
+
+        .feedback-header h1 {
+            font-size: 32px;
+        }
+
+        .feedback-form {
+            padding: 30px 20px;
+        }
+
+        .rating-section {
+            padding: 30px 20px;
+        }
+
+        .star-rating {
+            font-size: 40px;
+        }
+
+        .submit-btn {
+            width: 100%;
+        }
+    }
+</style>
+
+<div class="feedback-wrapper">
+    <!-- Animated Background Particles -->
+    <div class="particle"></div>
+    <div class="particle"></div>
+    <div class="particle"></div>
+    <div class="particle"></div>
+
+    <div class="feedback-container">
+        <!-- Header -->
+        <div class="feedback-header">
+            <div class="feedback-icon-container">
+                <div class="feedback-icon">💬</div>
+            </div>
+            <h1>We Value Your Feedback!</h1>
+            <p>Your opinion matters to us. Help us improve our services<br>by sharing your thoughts and experiences.</p>
+        </div>
+
+        <!-- Rating Section -->
+        <div class="rating-section">
+            <h3>How was your experience?</h3>
+            <div class="star-rating" id="starRating">
+                <span class="star" data-rating="1">⭐</span>
+                <span class="star" data-rating="2">⭐</span>
+                <span class="star" data-rating="3">⭐</span>
+                <span class="star" data-rating="4">⭐</span>
+                <span class="star" data-rating="5">⭐</span>
+            </div>
+            <input type="hidden" id="ratingValue" value="0">
+        </div>
+
+        <!-- Feedback Form -->
+        <div class="feedback-form">
+            <!-- Tips Section -->
+            <div class="feedback-tips">
+                <h4>💡 Tips for Great Feedback</h4>
+                <ul>
+                    <li>Be specific about your experience</li>
+                    <li>Mention what you liked or didn't like</li>
+                    <li>Suggest improvements if any</li>
+                    <li>Keep it respectful and constructive</li>
+                </ul>
+            </div>
+
+            <form method="post" id="feedbackForm">
+                {% csrf_token %}
+                
+                <label class="form-label">Share Your Thoughts</label>
+                
+                <div class="textarea-container">
+                    <textarea 
+                        name="message" 
+                        id="feedbackMessage"
+                        class="feedback-textarea"
+                        placeholder="Tell us about your experience at Hotel Miramar SG... What did you love? What could we improve?"
+                        required
+                        minlength="10"
+                        maxlength="1000"
+                    ></textarea>
+                    <div class="char-counter">
+                        <span id="charCount">0</span> / 1000
+                    </div>
+                </div>
+
+                <!-- Quick Reactions -->
+                <div class="quick-reactions">
+                    <h4>Quick Reactions (Optional)</h4>
+                    <div class="emoji-buttons">
+                        <button type="button" class="emoji-btn" data-emoji="love">❤️</button>
+                        <button type="button" class="emoji-btn" data-emoji="happy">😊</button>
+                        <button type="button" class="emoji-btn" data-emoji="wow">😮</button>
+                        <button type="button" class="emoji-btn" data-emoji="thinking">🤔</button>
+                        <button type="button" class="emoji-btn" data-emoji="sad">😔</button>
+                    </div>
+                </div>
+
+                <div class="submit-section">
+                    <button type="submit" class="submit-btn">
+                        Submit Feedback
+                        <span class="btn-icon">✈️</span>
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<script>
+    // Character Counter
+    const textarea = document.getElementById('feedbackMessage');
+    const charCount = document.getElementById('charCount');
+
+    textarea.addEventListener('input', function() {
+        const count = this.value.length;
+        charCount.textContent = count;
+        
+        if (count > 900) {
+            charCount.style.color = '#f44336';
+        } else if (count > 700) {
+            charCount.style.color = '#ff9800';
+        } else {
+            charCount.style.color = '#999';
+        }
+    });
+
+    // Star Rating
+    const stars = document.querySelectorAll('.star');
+    const ratingValue = document.getElementById('ratingValue');
+
+    stars.forEach(star => {
+        star.addEventListener('click', function() {
+            const rating = this.dataset.rating;
+            ratingValue.value = rating;
+            
+            stars.forEach((s, index) => {
+                if (index < rating) {
+                    s.classList.add('active');
+                } else {
+                    s.classList.remove('active');
+                }
+            });
+        });
+
+        star.addEventListener('mouseenter', function() {
+            const rating = this.dataset.rating;
+            stars.forEach((s, index) => {
+                if (index < rating) {
+                    s.style.filter = 'grayscale(0%)';
+                    s.style.opacity = '1';
+                }
+            });
+        });
+
+        star.addEventListener('mouseleave', function() {
+            stars.forEach(s => {
+                if (!s.classList.contains('active')) {
+                    s.style.filter = 'grayscale(100%)';
+                    s.style.opacity = '0.3';
+                }
+            });
+        });
+    });
+
+    // Emoji Reactions
+    const emojiButtons = document.querySelectorAll('.emoji-btn');
+    
+    emojiButtons.forEach(btn => {
+        btn.addEventListener('click', function() {
+            this.classList.toggle('selected');
+        });
+    });
+
+    // Form Submit Animation
+    const form = document.getElementById('feedbackForm');
+    
+    form.addEventListener('submit', function(e) {
+        const submitBtn = this.querySelector('.submit-btn');
+        submitBtn.innerHTML = '✓ Submitting...';
+        submitBtn.style.background = 'linear-gradient(135deg, #4caf50 0%, #45a049 100%)';
+    });
+
+    // Auto-resize textarea
+    textarea.addEventListener('input', function() {
+        this.style.height = 'auto';
+        this.style.height = (this.scrollHeight) + 'px';
+    });
+</script>
+
+{% endblock %}

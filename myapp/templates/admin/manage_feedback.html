@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Manage Feedback</title>
+<style>
+body {
+    font-family: Arial;
+    background: #f4f6fb;
+    padding: 20px;
+}
+
+.header {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    padding: 30px;
+    border-radius: 15px;
+    margin-bottom: 30px;
+    display: flex;
+    justify-content: space-between;
+}
+
+.header h1 {
+    margin: 0;
+}
+
+.back-btn {
+    background: white;
+    color: #667eea;
+    padding: 12px 25px;
+    border-radius: 10px;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.feedback-grid {
+    display: grid;
+    gap: 20px;
+}
+
+.feedback-card {
+    background: white;
+    padding: 25px;
+    border-radius: 15px;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+    display: flex;
+    justify-content: space-between;
+    align-items: start;
+    gap: 20px;
+}
+
+.feedback-content {
+    flex: 1;
+}
+
+.feedback-header {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 15px;
+}
+
+.feedback-avatar {
+    width: 50px;
+    height: 50px;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-size: 20px;
+    font-weight: bold;
+}
+
+.feedback-user h3 {
+    margin: 0;
+    color: #333;
+}
+
+.feedback-user small {
+    color: #999;
+}
+
+.feedback-message {
+    color: #666;
+    line-height: 1.6;
+    padding: 15px;
+    background: #f8f9fa;
+    border-radius: 10px;
+    border-left: 4px solid #667eea;
+}
+
+.delete-btn {
+    background: #f44336;
+    color: white;
+    padding: 10px 20px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: bold;
+    white-space: nowrap;
+    transition: all 0.3s ease;
+}
+
+.delete-btn:hover {
+    background: #da190b;
+    transform: translateY(-2px);
+}
+
+.no-feedback {
+    text-align: center;
+    padding: 60px;
+    background: white;
+    border-radius: 20px;
+    color: #666;
+}
+</style>
+</head>
+<body>
+
+<div class="header">
+    <h1>💬 Manage Feedback</h1>
+    <a href="{% url 'admin_dashboard' %}" class="back-btn">← Back to Dashboard</a>
+</div>
+
+{% if feedbacks %}
+<div class="feedback-grid">
+    {% for feedback in feedbacks %}
+    <div class="feedback-card">
+        <div class="feedback-content">
+            <div class="feedback-header">
+                <div class="feedback-avatar">
+                    {{ feedback.user.username|first|upper }}
+                </div>
+                <div class="feedback-user">
+                    <h3>{{ feedback.user.username }}</h3>
+                    <small>{{ feedback.user.email }} • {{ feedback.created_at|date:"d M, Y - h:i A" }}</small>
+                </div>
+            </div>
+            <div class="feedback-message">
+                {{ feedback.message }}
+            </div>
+        </div>
+        <a href="{% url 'delete_feedback' feedback.id %}" 
+           class="delete-btn"
+           onclick="return confirm('Delete this feedback?')">
+            🗑️ Delete
+        </a>
+    </div>
+    {% endfor %}
+</div>
+{% else %}
+<div class="no-feedback">
+    <h2>📭 No Feedback Yet</h2>
+    <p>No users have submitted feedback yet.</p>
+</div>
+{% endif %}
+
+</body>
+</html>
