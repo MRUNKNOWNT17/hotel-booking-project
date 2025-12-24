@@ -1,0 +1,14 @@
+# Virtual environments
+venv/
+venv_old/
+
+# Django
+db.sqlite3
+__pycache__/
+*.pyc
+
+# Media (optional, agar upload nahi karna)
+media/
+
+# OS
+.DS_Store
